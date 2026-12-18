@@ -12,7 +12,37 @@ Vídeo em MP4: [docs/video/worktree-graph.mp4](docs/video/worktree-graph.mp4)
 
 **Manual completo:** [docs/MANUAL.md](docs/MANUAL.md)
 
-![VS Code com o AgentYard](docs/prints/00-vscode.png)
+## Visual em pixel art (ou simples)
+
+Por padrão, todos os painéis entram num mundo em pixel art: cada worktree com agente é uma mesa no **Pátio dos agentes**, animada pelo estado (trabalhando, esperando você, pronto para revisar, CI falhou, conflito). Prefere o tema do VS Code? O botão **Pixel art | Simples** na barra do painel (ou `worktreeGraph.theme`) troca tudo de uma vez.
+
+**Pátio dos agentes** — quem está trabalhando, quem espera você e quem já terminou, num relance:
+
+![Pátio dos agentes](docs/prints/px-01-patio.png)
+
+**Ficha da worktree** — clique numa mesa: commits atrás/à frente da base, arquivos não commitados, PR, CI e a última fala do Claude, com as ações ali mesmo:
+
+![Ficha da worktree](docs/prints/px-02-ficha.png)
+
+**Histórico em metrô** — cada branch é uma linha, cada commit uma estação; worktrees, PRs e o estado da revisão nas etiquetas:
+
+![Histórico em metrô](docs/prints/px-03-metro.png)
+
+**PRs/MRs num salão de revisão** — separados em *Precisa de mudanças*, *Em revisão*, *Aprovados* e *Rascunhos*:
+
+![Salão de revisão](docs/prints/px-04-prs.png)
+
+**Atividade** — tokens por hora viram prédios, commits viram bandeiras, e o guindaste marca a hora atual:
+
+![Atividade](docs/prints/px-05-atividade.png)
+
+**Linha do tempo** — cada branch é uma estrada, do nascimento ao merge:
+
+![Linha do tempo](docs/prints/px-06-linha-do-tempo.png)
+
+**Simples** — o mesmo painel no visual do tema do VS Code:
+
+![Tema simples](docs/prints/px-07-simples.png)
 
 ## O que tem
 
@@ -190,3 +220,7 @@ bash test/ci.test.sh             # executa o job de GitLab CI gerado contra a de
 - `scripts/test-sync.js <repo> [teste] [status.json]` — roda o sync de verdade contra um repositório, sem VS Code.
 - `scripts/make-prints.sh` — regera `docs/prints/` renderizando o painel num Edge headless.
 - `scripts/make-video.sh` — grava o roteiro de `test/suite.js` num VS Code real e gera `docs/video/` (precisa de ffmpeg).
+- `scripts/promo/` — material de divulgação em pixel art com dados de demonstração (Playwright para Python + ffmpeg):
+  `bash scripts/promo/demo.sh` monta o repositório e os dados; `python scripts/promo/shots.py` gera `docs/prints/px-*.png`;
+  `python scripts/promo/record.py wide docs/video/worktree-graph.mp4 --gif docs/video/worktree-graph.gif` grava o vídeo do
+  README/Marketplace e `python scripts/promo/record.py feed <saida.mp4>` o vídeo vertical 4:5 para redes sociais.

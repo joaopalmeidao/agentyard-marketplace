@@ -1,5 +1,322 @@
 # Changelog
 
+## 1.21.0
+- **Agentes de cada projeto no mapa**: cada vila ganha uma faixa **Agentes** com um bonequinho por agente aberto
+  (a camisa na cor do estado), a worktree onde está, o que faz agora (o pedido de quem espera você, a última
+  ferramenta de quem trabalha) e há quanto tempo; clicar leva ao terminal dele. No topo do mapa, o resumo
+  "Agentes: 2 trabalhando · 2 esperando você" vira filtro ao clicar (só os projetos com agentes). O card da
+  worktree lista cada agente com a tarefa e um botão para ir até ele. Mostra os agentes abertos nesta janela.
+- **Botões das views laterais abrem o painel do AgentYard na aba certa**: o do mapa na view Projetos
+  (`worktreeGraph.projects.openMap`) abre a aba **Projetos**, e o de servidores nas views Komodo e SSH
+  (`worktreeGraph.openServers`) abre a aba **Servidores**, em vez de páginas separadas.
+
+## 1.20.0
+- **Skills no card do pátio dos agentes**: o card de cada worktree ganha a linha **Skills**, com o total e o resumo
+  (do projeto, do usuário, de plugins, subagentes). Clicar abre a lista: as skills do projeto lidas da própria
+  worktree (★ = só esta worktree tem), os subagentes com as skills que cada um carrega (⚠ quando uma não existe), e
+  as do usuário e dos plugins. Clicar numa skill abre o preview; clicar num subagente abre a lista para marcar e
+  desmarcar as skills dele.
+
+## 1.19.0
+- **Card ao clicar no mapa dos projetos**: clicar numa casa abre um card da worktree (agentes trabalhando, esperando
+  você com o pedido, pronta para revisar) com os botões **Responder o agente** / **Ir para o agente**, **Abrir em
+  nova janela**, **Terminal** e **Abrir página do projeto**. Clicar na vila abre o card do projeto, com as worktrees
+  que pedem atenção; duplo clique abre o projeto direto. Esc ou clique na grama fecha.
+- **Busca no mapa dos projetos**: campo para pesquisar por projeto, branch ou worktree (mostra "1 de 3"); as casas
+  que batem ficam destacadas e as outras apagadas. `/` foca a busca, Esc limpa, Enter com um resultado abre o card.
+- **Mapa mais vivo**: as vilas caem no lugar ao abrir, janelas tremulam onde um agente trabalha, moradores andam na
+  frente das casas (um por agente), árvores balançam, nuvens passam pela grama, a placa da vila que espera você
+  balança e a bandeira de "pronto" brilha. Tudo para com `worktreeGraph.animations` em `off`.
+- **Projetos é a primeira aba** do painel do AgentYard: o mapa dos projetos vem antes de Worktrees e Histórico
+  (e antes de "Worktrees e histórico" nos layouts lado a lado e empilhado).
+
+## 1.18.0
+- **Skills de cada agente**: na view "Claude: configuração", cada subagente do grupo Agentes abre e mostra as skills
+  que ele carrega ao começar (campo `skills:` do frontmatter), com quantas tem na descrição. O botão de lâmpada (ou
+  "Skills do agente…" no menu do item) abre uma lista com todas as skills disponíveis (usuário, projeto e plugins
+  ativos) para marcar e desmarcar de uma vez; o X numa skill tira ela do agente. Skill que não existe mais aparece com
+  aviso, e skill do projeto num agente do usuário avisa "só neste projeto".
+
+## 1.17.0
+- **Aba Projetos no painel do AgentYard**: o mapa dos projetos (as vilas em pixel art) agora vive também numa aba do
+  painel, ao lado de Atividade e PRs. A vila do projeto aberto ganha "você está aqui" (clicar nela volta para as
+  worktrees), e clicar em outra abre a página daquele projeto. O botão da aba mostra quantos agentes esperam você
+  (ou quantas worktrees estão prontas para revisar) **nos outros projetos**, sem precisar abrir o mapa.
+  `worktreeGraph.projects.openMap` continua abrindo o mapa numa aba própria.
+- **Painel abre na hora**: ao abrir a página de um projeto (pela view Projetos ou pelo mapa), o painel aparece no
+  mesmo instante com uma tela de carregamento animada ("Abrindo o projeto…", "Lendo worktrees e branches…") enquanto
+  o git lê o repositório; antes nada acontecia até a troca de projeto terminar e parecia travado. Se a pasta não
+  abre, a tela mostra o erro em vez de ficar girando.
+- **Worktrees antes do histórico**: as worktrees aparecem assim que são lidas; a aba Histórico mostra "Lendo o
+  histórico…" (com um botão para ver as worktrees enquanto isso) até os commits chegarem.
+
+## 1.16.2
+- **Troca de projeto sem esperar o "Detalhando worktrees"**: o `git status` de cada worktree agora fica salvo por
+  repositório, junto com as comparações com a base. Ao voltar para um projeto (ou reabrir a janela), as worktrees
+  aparecem na hora com o último status conhecido, e os vencidos são relidos em segundo plano, sem a barra de progresso.
+- **Animação no "Detalhando worktrees: X de Y"**: enquanto detalha, a barra ganha listras andando e um brilho
+  varrendo, com uma lupa procurando e reticências no texto (em degraus no tema pixel art). Para com
+  `worktreeGraph.animations` em `off` ou com "reduzir movimento".
+
+## 1.16.1
+- **Histórico em Metrô sem texto**: no tema pixel art, as linhas do histórico apareciam vazias (só os trilhos e
+  as estações), com as mensagens, datas e autores empurrados para baixo do desenho do metrô. Era o estilo das
+  cenas da aba **Atividade** pegando o metrô; agora o desenho volta a ficar por baixo das linhas.
+
+## 1.16.0
+- **Tema único: pixel art ou simples**: a nova configuração `worktreeGraph.theme` (`pixel`, o padrão, ou
+  `simple`) troca o visual de todos os painéis de uma vez, e o botão **Pixel art | Simples** na barra do painel
+  do projeto (ou o comando **AgentYard: Trocar tema (pixel art / simples)**) alterna entre os dois. No pixel art
+  ficam o painel inteiro na paleta noturna, o Pátio, a Rua dos ambientes, o Metrô do histórico, o quadro de
+  missões e o correio em **Issues e MRs**, o cabo de guerra em **Sobreposição de arquivos** e as moedas em
+  **Uso do Claude**; no simples, o visual do tema do VS Code com cards, a faixa simples, o grafo, listas e
+  tabelas. Os botões separados **Pátio | Cards**, **Rua | Simples**, **Metrô | Grafo**, **Quadro | Lista**,
+  **Cabo | Lista** e **Moedas | Tabela** saíram.
+## 1.15.0
+- **Atividade e Linha do tempo como abas do painel**: o painel do grafo ganha as abas **Atividade** e
+  **Linha do tempo**, ao lado de **Histórico**, com o mesmo canteiro de obras e a mesma estrada dos painéis
+  próprios (período, dias, filtro de branches, ↻, links e o efeito de commit e de merge novo). A Atividade
+  se atualiza a cada minuto com a aba à vista; a Linha do tempo, quando o repositório muda. Os botões
+  **Atividade**, **Linha do tempo** e **PRs** saíram da barra do topo; os comandos **Atividade** e
+  **Linha do tempo** continuam abrindo os painéis próprios.
+
+## 1.14.0
+- **Aba PRs/MRs em pixel art (protótipo)**: com um remoto do GitHub/GitLab reconhecido, o painel do grafo
+  ganha a aba **PRs** (ou **MRs**) ao lado de **Sessões Claude**. Cada PR/MR das branches locais é uma mesa
+  num salão de revisão, separado em **Precisa de mudanças** (mudanças pedidas ou CI quebrado), **Em
+  revisão**, **Aprovados** e **Rascunhos**; o agente aparece sentado quando a worktree da branch tem
+  terminal aberto. Clicar numa mesa abre a ficha num balão, como no Pátio: aprovações e commits à frente e
+  atrás da base em barras, origem → destino, CI, último commit, quem revisou, e os botões **Abrir no
+  navegador**, **Ver na lista de PRs** e **Abrir** a worktree.
+
+## 1.13.0
+- **Painel do projeto inteiro em pixel art**: com **Em destaque** em **Pátio**, a barra do topo, as abas, os
+  botões, os chips, os títulos das seções, as tabelas, o histórico, os campos e os menus entram no mesmo mundo
+  do pátio, da rua, do metrô e do porto: paleta noturna em qualquer tema, bordas de pixel sem cantos
+  arredondados, botões com bisel que afundam ao clicar (verde é a ação principal, terracota é falar com o
+  Claude) e a fonte pixel Silkscreen em títulos, abas e botões, com commits, caminhos e mensagens em fonte mono.
+  O histórico vira um painel de partidas, com o horário em amarelo. Ao lado das abas, plaquinhas contam quantas
+  worktrees estão trabalhando, esperando você, prontas para revisão e com CI falhando. **Cards** volta para o
+  visual do tema do VS Code no painel todo.
+
+## 1.12.0
+- **Sala de controle do Komodo**: na aba/painel **Servidores**, abaixo do porto do Komodo, cada Action,
+  Procedure e Build vira um console em pixel art (botão vermelho para action, alavanca para procedure,
+  bigorna para build), com visor e luz pelo estado. Clicar abre o card com a última e a próxima execução,
+  as execuções recentes e os botões **Executar**, **Executar com argumentos…** (actions), **Ações…** e
+  **Abrir no Komodo**; o clique direito abre as ações num QuickPick. Enquanto roda, o comando do console
+  se mexe e aparece o selo "rodando"; ao terminar, comemora (ou solta fumaça na falha). As execuções
+  seguem `worktreeGraph.komodo.confirm`, como na árvore. A Portaria agora fica só com as outras execuções.
+
+## 1.11.0
+- **Atividade em pixel art**: o gráfico "Por hora" do painel **Atividade** vira um canteiro de obras.
+  Cada hora é um prédio, com a altura pelos tokens, bandeiras pelos commits e a cor da worktree que mais
+  gastou naquela hora (a mesma da casinha nas tabelas). Na hora atual há um guindaste e o robô do Claude
+  construindo, o sol anda com o relógio e as horas que faltam são lotes vazios. "Ontem" e "7 dias" são
+  cenas noturnas, e um dia sem nada ganha uma placa. Os números do topo ganham desenhos (papel, caixa,
+  robô, moedas). Nas tabelas, as linhas aparecem como barra de tijolos +/−, o custo como pilha de moedas,
+  os PRs abertos como cartas e os pipelines com falha como chaminé soltando fumaça. "Calculando…" mostra
+  o robô carregando blocos, e um período vazio mostra o terreno com a placa. Em **Hoje**, o painel se
+  atualiza sozinho a cada minuto enquanto está à vista, e um commit novo sobe como papel sobre o prédio
+  da hora.
+- **Linha do tempo em pixel art**: em **Linha do tempo das branches**, cada branch é uma estrada que
+  nasce numa bandeirinha. Os commits são caixas na pista, o PR/MR aberto é uma caixa de correio (cinza
+  em rascunho, com ✓ piscando quando aprovado) e o merge é uma bandeira quadriculada. Uma worktree ativa
+  tem um caminhão rodando na linha de HOJE; branch sem worktree e sem merge termina em cones. Fins de
+  semana aparecem como grama mais escura e as datas viram placas de beira de estrada. O painel se
+  redesenha quando o repositório muda, e um merge novo chega na bandeira com confete. Filtro, períodos,
+  ↻ e clique continuam iguais. As duas cenas seguem `worktreeGraph.animations`.
+## 1.10.1
+- **Sessões Claude com a ficha do Pátio**: clicar numa mesa da aba **Sessões Claude** abre a ficha da sessão
+  num balão colado à mesa, igual à do Pátio: o retrato é a mesa animada, os tokens e as tarefas pendentes
+  viram barras, o último pedido fica numa linha e a última resposta do Claude vira caixa de diálogo de RPG,
+  com **Retomar**/**Mostrar terminal**. Clicar na mesma mesa, fora do balão, no × ou apertar Esc fecha.
+
+## 1.10.0
+- **Sessões Claude como aba do painel (protótipo)**: ao lado de **Servidores**, a aba **Sessões Claude**
+  mostra as 24 sessões mais recentes do repositório como mesas num escritório em pixel art. Sessão aberta
+  num terminal tem o agente sentado, animado pelo estado (trabalhando, esperando você, parado); sessão
+  encerrada é a mesa vazia, com balão se parou no meio ou deu erro. Clicar numa mesa mostra o card com o
+  título, a branch, os tokens, o último pedido e a última resposta, e o botão Retomar/Mostrar terminal.
+
+## 1.9.0
+- **Ficha em pixel art num balão ao lado da mesa, no Pátio**: em **Em destaque › Pátio**, clicar numa mesa
+  abre a ficha da worktree num balão colado à mesa (à direita se couber, senão à esquerda, senão embaixo),
+  como o card do painel Servidores. O retrato é a própria mesa animada; os commits atrás e à frente da base
+  viram barras de 8 pixels, e os arquivos não commitados viram espaços de inventário (clique para ver os
+  arquivos). A última mensagem do Claude aparece como caixa de diálogo de RPG, com **recapitular**. Os
+  outros chips (PR/MR, CI, remoto, sync, sobreposição…), as ações, o **⋯**, arrastar para mesclar e os
+  efeitos continuam os do card. Clicar na mesma mesa, fora do balão, no × ou apertar Esc fecha. O modo
+  **Cards** continua como antes.
+
+## 1.8.0
+- **Servidores como aba do painel**: o painel do grafo ganha a aba **Servidores** ao lado de
+  **Worktrees** e **Histórico**, com o mesmo porto de containers e o mesmo card ao clicar do painel
+  Servidores. Nos layouts lado a lado e empilhado, as abas viram **Worktrees e histórico** | **Servidores**.
+  O Komodo só é consultado enquanto a aba está à vista. O botão do painel Servidores nas views Komodo e
+  SSH continua abrindo o painel separado.
+
+## 1.7.0
+- **Card ao clicar no painel Servidores**: clicar num rack, numa pilha de containers ou num host SSH
+  do porto abre um card ao lado do item, no lugar da lista de ações. No servidor: estado, região, versão
+  do Periphery e endereço, barras de CPU, RAM e de cada disco, load, sistema (SO, kernel, CPU e núcleos),
+  as stacks e deployments dele e as últimas execuções; fora do ar, o erro do Periphery. Na stack: um
+  serviço por linha com imagem, status do container e "atualização disponível", e o hash no ar contra o
+  do repositório. No host SSH: destino, porta, origem e chave, ligado ao servidor do Komodo de mesmo
+  endereço (e o servidor ganha o botão **>_ SSH**). Os detalhes renovam a cada 10 s enquanto o card está
+  aberto. Os botões do rodapé fazem deploy, reiniciam, abrem log, estatísticas e o Komodo; **Ações…** e o
+  clique direito no item abrem a lista completa de antes. Esc ou clicar fora fecha.
+
+## 1.6.0
+- **Animações ligadas por padrão**: `worktreeGraph.animations` passa a vir em `on`, então o pátio, a rua e os
+  efeitos animam mesmo com "reduzir movimento" do sistema (no Windows, "Mostrar animações no Windows"
+  desligado). Quem prefere seguir o sistema escolhe `system`; `off` desliga tudo.
+- **Histórico como metrô em pixel art**: o **Histórico** abre na visão **Metrô**: cada branch é uma linha
+  da cor da raia num túnel noturno, cada commit é uma estação (um quadrado claro com borda), o merge é
+  uma baldeação, uma estação larga em que a linha entra na outra numa diagonal de pixels, e o commit
+  HEAD é a estação amarela com bandeira. Alterações não commitadas aparecem como uma estação em obra, e
+  um trem anda na linha da worktree desta janela até parar sob a estação dela. Quando o histórico muda,
+  a estação de um commit novo acende, num merge novo o trem troca de linha e, num push, uma bandeira
+  sobe na estação para onde a branch remota foi. Clique, menu de contexto, arrastar commit para
+  cherry-pick, filtros Tudo/CI, seletor de branches e etiquetas continuam iguais. **Metrô | Grafo**
+  volta para o grafo de antes (a escolha fica salva). Com 400 commits só o trem e as estações novas
+  animam.
+- **Fábrica de pipelines em pixel art**: painel novo **Pipelines**, aberto pelo foguete no título da view
+  **Issues, pipelines e PRs** (e na seção Pipelines). O último pipeline de cada branch é uma linha de
+  fábrica: a caixa do commit entra pelo funil e anda na esteira, e cada job é uma máquina (com muitos
+  jobs e etapas, uma por etapa; sem jobs, uma só com o estado do pipeline). A luz da máquina é o estado:
+  verde passou, amarela piscando rodando (a engrenagem gira e a prensa bate), vermelha com fumaça e
+  faíscas falhou, cinza na fila ou cancelado. Clicar na máquina abre o job no navegador; a máquina
+  quebrada tem **✦ corrigir**, que manda o log da falha ao agente (a mesma ação de sempre), e o
+  cabeçalho tem Log e Refazer os que falharam. O painel se atualiza sozinho enquanto houver pipeline
+  rodando e anima o que mudou: a esteira trava com uma placa de pare quando o pipeline falha, solta
+  fogos quando passa e uma caixa nova cai no funil quando começa um pipeline. Segue
+  `worktreeGraph.animations`.
+- **Issues e MRs viram quadro de missões e correio em pixel art**: o painel **Issues e MRs** abre na
+  visão **Quadro**. Cada issue é um cartaz num quadro de cortiça, com o número e o título; a cor do
+  alfinete vem da label principal e a faixa no pé, da prioridade. **Começar com o Claude** tira o cartaz
+  do quadro e o leva para **Em andamento**, com a branch e o agente; issue fechada ganha o carimbo de
+  missão concluída. Os PRs/MRs são envelopes numa mesa: o carimbo é a revisão (aprovado verde, mudanças
+  pedidas vermelho, comentado amarelo), rascunho é envelope aberto com a carta para fora, conversas
+  abertas viram um bilhete preso, e o PR mesclado vira caixa em **Despachado para a base**. Cartaz e
+  envelope com comentário novo (GitHub e GitLab) tremem e mostram +N, e a bandeira da caixa de correio
+  sobe; abrir o item marca os comentários como vistos. Busca, filtros salvos, provedores e todas as ações
+  continuam iguais (clicar no cartaz ou envelope abre o detalhe, como a linha da tabela), e **Quadro |
+  Lista** volta para a tabela (a escolha fica salva).
+- **Animações no quadro e no correio**, pela diferença entre uma atualização e a anterior: issue nova é
+  pregada no quadro, começada sai voando, fechada leva o carimbo; a revisão que chega bate o carimbo no
+  envelope, o PR aberto entra na caixa de correio, o mesclado segue de caixa para a base e comentário
+  novo levanta a bandeira. Seguem `worktreeGraph.animations` (com "nunca" ou "reduzir movimento", nada
+  anima).
+- **Moedas e medidor de combustível no "Uso do Claude"**: a nova seção **Moedas por worktree** mostra
+  cada worktree com sessões do Claude Code como uma pilha de moedas em pixel art, mais alta quanto mais
+  tokens, com o custo (≈US$) em cima. Embaixo, um medidor de combustível mostra o que sobra do
+  orçamento por worktree (`worktreeGraph.budget.perWorktreeTokens`/`perWorktreeUsd`): a faixa vermelha
+  pisca nos últimos 20% e o ponteiro cai abaixo do E, com "tanque vazio", quando estoura. Quando chega
+  resposta nova, uma moeda cai na pilha com os tokens a mais; ao cruzar 80% salta um "!" e ao passar de
+  100% o medidor pisca em vermelho e solta fumaça. **Moedas | Tabela** troca para uma tabela com os
+  mesmos números (a escolha fica salva); o resto do painel continua igual. Segue
+  `worktreeGraph.animations`.
+- **Agendamentos como quartos em pixel art**: o botão de relógio no título da view **Agendamentos**
+  (comando "Abrir quarto dos agendamentos") abre um painel em que cada agendamento é um quarto: o agente
+  dorme numa cama com "z" subindo, um despertador na parede marca a próxima execução (ponteiros e texto,
+  como "amanhã 09:00") e, se for recorrente, um calendário mostra os dias da semana em que roda; "uma
+  vez" vira um bilhete. Pausado, a luz do quarto apaga. Um alvo por padrão (ex.: `ai/*`) vira camas em
+  fila, uma por worktree, cada uma com o resultado da última execução. Cada cama tem os botões de
+  sempre (Rodar agora, Pausar/Retomar, Editar, Excluir), e o rodapé traz o "quando" e o Histórico.
+- **Despertador quando a execução acontece**: quando um agendamento começa a rodar (pelo horário ou pelo
+  botão), o despertador toca e o agente levanta e sai andando; ao terminar, a cama
+  mostra ✓ com confete, ✗ com fumaça se deu erro, ou "pulado". Segue `worktreeGraph.animations`.
+- **Painel Servidores, um porto de containers em pixel art**: o botão novo no título das views **Komodo**
+  e **SSH** abre o painel. Cada servidor do Komodo é um rack num cais, com as luzes conforme o estado e
+  barras de CPU e memória quando o Komodo informa. Ao lado do rack, cada stack ou deployment é uma
+  pilha de containers coloridos, um por serviço. Quando há deploy, build ou pull em andamento, um
+  guindaste trabalha sobre o alvo; builds e procedures, que não têm servidor, ficam na portaria. Os hosts
+  SSH aparecem como racks simples. Clicar num rack, numa pilha ou num host abre as mesmas ações das
+  árvores, e as execuções passam pela confirmação de `worktreeGraph.komodo.confirm`. O painel anima o que
+  mudou entre uma atualização e a seguinte, venha do painel, da árvore ou de um agente: no deploy, o
+  guindaste empilha o container; no reinício, as luzes apagam e acendem; o servidor que cai solta
+  fumaça; e o servidor que volta solta faíscas verdes. Segue `worktreeGraph.animations`.
+- **Sobreposição de arquivos como cabo de guerra em pixel art**: no painel **Sobreposição de arquivos**,
+  cada par de worktrees com arquivos em comum vira dois agentes (com a cor da roupa do agente de cada
+  worktree) puxando uma corda, com uma folha pendurada por arquivo em comum (até 5, depois "+N"). Um
+  arquivo reservado com `claim_files` ganha um cadeado e o agente do outro lado solta a corda. As
+  animações vêm da diferença entre uma atualização e outra: um par novo aparece com "!" piscando, um
+  commit de um dos lados dá um tranco na corda para o lado dele, e quando a sobreposição acaba os dois
+  soltam a corda. A lista de arquivos e as ações continuam embaixo de cada par; **Cabo | Lista** volta
+  para a lista de antes (a escolha fica salva). Segue `worktreeGraph.animations`.
+- **Mapa dos projetos em pixel art**: novo botão no título da view **Projetos** (comando **Abrir mapa dos
+  projetos**) abre um mapa de grama em que cada projeto da lista (com o mesmo filtro e ordem da view) é
+  uma vila com o nome numa placa e uma casa por worktree. A chaminé solta fumaça onde há agente
+  trabalhando, uma placa com "!" pisca onde um agente espera você e uma bandeira verde fica onde algo está
+  pronto para revisar; a placa da vila mostra as contagens e acende um lampião enquanto alguém espera.
+  Clicar na vila abre a página do projeto. Quando um agente pede permissão em qualquer projeto, a vila
+  acende um sinal com "!"; quando termina, a bandeira sobe com confete. Segue `worktreeGraph.animations`.
+
+## 1.5.0
+- **Fluxo de ambientes como rua em pixel art**: a faixa do **Fluxo de ambientes** abre na visão
+  **Rua**: cada ambiente é um prédio, mais alto a cada etapa, e produção é uma torre com bandeira. Entre
+  eles, um caminhão leva caixas quando há commits a promover (o semáforo pisca), a estrada fica vazia
+  com sinal verde quando está em dia, uma van volta na contramão quando há hotfix só no ambiente
+  seguinte e uma cancela fecha a estrada se a branch não existe. A luz no teto de cada prédio é o
+  pipeline da branch: amarela piscando rodando, verde passou, vermelha com fumaça falhou. Os chips e
+  botões (Promover, Trazer de volta, mapa de promoção) continuam embaixo de cada trecho; **Rua |
+  Simples** volta para a faixa de antes (a escolha fica salva).
+- **Animações quando as coisas acontecem**: o painel compara cada atualização com a anterior e anima o
+  que mudou, seja pelo painel, pelo terminal ou pelo agente. No pátio, o agente entra andando quando
+  abre e sai quando fecha, um "!" salta quando ele pede permissão e sai confete quando termina; um
+  commit vira uma folha com "+N commit"; no push a caixa sobe para a nuvem, no pull ela desce; ao
+  mesclar na base a caixa sai da mesa e chega no servidor da principal; um conflito novo pisca em
+  vermelho. Na rua dos ambientes, promover manda o caminhão pela estrada e o prédio seguinte recebe as
+  caixas; commits novos a promover caem na estrada; trazer um hotfix de volta manda a van na contramão;
+  CI que passa solta fogos, e CI que falha solta fumaça. Os efeitos aparecem também nos cards.
+- **Configuração `worktreeGraph.animations`**: `system` (padrão) segue o "reduzir movimento" do sistema
+  (no Windows, "Mostrar animações no Windows" desligado para tudo), `on` anima sempre e `off` nunca.
+
+## 1.4.0
+- **Em destaque como pátio de agentes em pixel art**: a seção **Em destaque** do painel abre num
+  **Pátio**, em que cada worktree é uma mesa com o agente animado conforme o estado: digitando
+  (trabalhando), acenando com "!" (esperando você), comemorando (pronta para revisão), tremendo com um
+  raio (conflito com a base), com ✗ (CI falhou), parado, ou a mesa vazia sem agente; a principal é um
+  servidor. Clicar numa mesa mostra o card dela ao lado, com os chips e ações de sempre; o botão direito
+  abre o mesmo menu, e arrastar uma mesa sobre outra mescla. Com a sincronização automática ligada, um
+  robô atravessa o pátio levando a base às worktrees. O botão **Pátio | Cards** volta para os cards (a
+  escolha fica salva), e as animações param com "reduzir movimento" do sistema.
+
+## 1.3.0
+- **Várias páginas de projeto abertas ao mesmo tempo**: "Abrir grafo do projeto" num projeto diferente
+  abre uma aba nova (`AgentYard · <projeto>`) em vez de reaproveitar a única que havia; dá para deixar
+  as de projetos diferentes lado a lado. Ao focar a aba de um projeto, ele vira o ativo da janela (a
+  árvore e as ações seguem junto); as outras abas continuam mostrando o último estado delas.
+
+## 1.2.0
+- **Confirmação antes de toda execução no Komodo**: deploy, reiniciar, iniciar, pull de stack, rodar
+  action, procedure, build, repo etc. pela interface agora perguntam antes, mostrando a operação e os
+  parâmetros. A configuração nova `worktreeGraph.komodo.confirm` escolhe `always` (padrão),
+  `destructive` (só o que para ou remove algo, como antes) ou `never`; substitui
+  `worktreeGraph.komodo.confirmDestructive` (quem a tinha desligado continua sem perguntas).
+
+## 1.1.2
+- **Filtro "Não mescladas" removido do histórico**: o grafo abre em **Tudo**; quem tinha "Não
+  mescladas" salvo passa a ver **Tudo**. As etiquetas e contagens de branches pendentes continuam.
+
+## 1.1.1
+- **`create_worktree` do MCP em projetos que não são o ativo**: um agente trabalhando num projeto da
+  lista de Projetos cria worktrees (e abre agentes com `task`) nele sem você trocar o projeto ativo da
+  janela. O argumento novo `project` (nome da pasta ou caminho) cria a worktree em outro projeto da
+  lista; sem ele, vale o projeto da pasta do agente.
+
+## 1.1.0
+- **Publicada pelo publisher AgentYard** com o nome **AgentYard - Parallel AI Agents** (ID
+  `AgentYard.worktree-graph`). Quem tinha a extensão do publisher antigo precisa instalar esta.
+- **Sessões de outros repositórios na view de sessões do Claude**: as conversas que rodaram fora do
+  repositório aberto ficam no nó **Outros repositórios**, com um grupo por repositório (o mais recente
+  primeiro), descoberto pela pasta de cada sessão: uma worktree conta como o repositório principal dela,
+  e uma worktree já removida entra no repositório das worktrees vizinhas. O que não é repositório fica
+  em **Outras pastas**. Conversas de worktrees removidas deste repositório que não foram arquivadas
+  aparecem como **<repo> (worktrees removidas)**. Nessas sessões, os commits (⎇) e o PR não são mais
+  procurados numa branch de mesmo nome do repositório aberto.
+
 ## 0.18.5
 - **`worktreeGraph.worktreeRoot` com uma subpasta por projeto**: com a pasta configurada (ex.:
   `G:\worktrees`), as worktrees novas vão para `G:\worktrees\<repo>\<branch>`, sem misturar as branches
